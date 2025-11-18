@@ -13,6 +13,7 @@ build/
 embeddings/
 *.db
 *.chroma
+plan-signal-search.prompt.md
 
 # IDEs
 .vscode/
