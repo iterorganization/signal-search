@@ -1,0 +1,58 @@
+[project]
+name = "signal-search"
+dynamic = ["version"]
+description = "Semantic time-series analysis using foundation models and LLMs"
+readme = "README.md"
+authors = [
+    { name = "Simon McIntosh", email = "simon.mcintosh@iter.org" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "anyio>=4.0.0",
+    "pydantic>=2.0.0",
+    "numpy>=1.24.0",
+    "scipy>=1.11.0",
+    "scikit-learn>=1.3.0",
+    "hdbscan>=0.8.33",
+    "chromadb>=0.4.0",
+    "anthropic>=0.18.0",
+    "click>=8.1.0",
+    "rich>=13.0.0",
+]
+
+[project.scripts]
+signal-search = "signal_search.cli:main"
+ss-index = "signal_search.cli.index:main"
+ss-search = "signal_search.cli.search:main"
+ss-analyze = "signal_search.cli.analyze:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.1.0",
+    "pre-commit>=3.5.0",
+]
+
+[build-system]
+requires = ["hatchling", "hatch-vcs"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+source = "vcs"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "A"]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+testpaths = ["tests"]
+asyncio_mode = "auto"
+markers = [
+    "requires_api: tests requiring external API access",
+]

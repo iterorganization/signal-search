@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.coverage
+.ruff_cache/
+
+# Project-specific
+.signal_search/
+embeddings/
+*.db
+*.chroma
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+
+# Environment
+.env
+.venv/
+
+# UV
+uv.lock
